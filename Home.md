@@ -14,7 +14,7 @@ EmuFog currently supports two different graph data formats:
 
 ## Write The Settings File
 
-To specifiy the hardware capabilities and the software to test EmuFog uses a settings file containing all necessary information. The EmuFog repository contains an [exemplary settings file](https://github.com/emufog/emufog/blob/master/settings.json) to get started. The parameters used are explained in the tables below in more detail.
+To specifiy the hardware capabilities and the software to test, EmuFog uses a settings file containing all necessary information. The EmuFog repository contains an [exemplary settings file](https://github.com/emufog/emufog/blob/master/settings.json) to get started. The parameters used are explained in the tables below in more detail.
 
 | Parameter | Description |
 |----------|------|
@@ -25,9 +25,9 @@ To specifiy the hardware capabilities and the software to test EmuFog uses a set
 | HostDeviceLatency | Latency to use between a placed client device at the edge of the network and its associated edge node. |
 | HostDeviceBandwidth | Bandwidth to use between a placed client device at the edge of the network and its associated edge node. Measured in MB. |
 | ThreadCount | Number of threads to use for processing the graph. Each AS can be processed by an individual thread. |
-| ParalleledFogBuilding | Indicates whether the fog network is build in parallel. true to build it up in parallel, false  to build it sequentially. |
+| ParalleledFogBuilding | Indicates whether the fog network is built in parallel. true to build it up in parallel, false  to build it sequentially. |
 
-The client device containers use the following parameter:
+The client device containers use the following parameters:
 
 | Parameter | Description |
 |----------|------|
@@ -38,7 +38,7 @@ The client device containers use the following parameter:
 | MemoryLimit | Memory size of this container in Bytes. |
 | CPUShare | Scaling of the CPU power. Container receives share of its value in respect to the total sum. |
 
-Fog nodes share some generic parameters with client devices. Still all parameters are listed below.
+Fog nodes share some generic parameters with client devices. Still, all parameters are listed below.
 
 | Parameter | Description |
 |----------|------|
@@ -53,7 +53,7 @@ Fog nodes share some generic parameters with client devices. Still all parameter
 
 ## Launch EmuFog
 
-EmuFog requires input by the user to launch. Therefore, there can be passed via a command line interface as arguments. The following table lists the required arguments, their shortcut and their respective description.
+EmuFog requires input by the user to launch. Therefore, the information can be passed via a command line interface as arguments. The following table lists the required arguments, their shortcut and their respective description.
 
 | Argument | Shortcut | Description |
 |----------|-------------|------|
@@ -68,7 +68,7 @@ A call of EmuFog could look like this:
 
 # Deploy An Experiment
 
-The final outcome of EmuFog is the network graph with the defined devices and fog nodes placed in the topology. In order to run an experiment it requires a network emulation tool executing the defined software. Currently EmuFog supports an export for the [MaxiNet](https://maxinet.github.io/) emulator.
+The final outcome of EmuFog is the network graph with the defined devices and fog nodes placed in the topology. In order to run an experiment it requires a network emulation tool executing the defined software. Currently, EmuFog supports an export for the [MaxiNet](https://maxinet.github.io/) emulator.
 
 ## Install MaxiNet
 
@@ -84,7 +84,7 @@ Install MaxiNet with the installer script.
 
     ./installer.sh
 
-confirm the installation with 'y' and wait. This might take a while. In case the experiment requires multiple devices the installation has to be carried out on each of them.
+Confirm the installation with 'y' and wait. This might take a while. In case the experiment requires multiple devices, the installation has to be carried out on each of them.
 
 ## Set Up MaxiNet
 
@@ -96,19 +96,19 @@ Second, modify the configuration file to match the respective IP addresses. The 
 
 ## Run An Experiment
 
-To run an experiment using MaxiNet start up the openflow controller pox,
+To run an experiment using MaxiNet, start up the openflow controller pox,
 
     python pox.py
 
-the MaxiNet Frontend Server
+the MaxiNet Frontend Server,
 
     MaxiNetFrontendServer
 
-and finally the MaxiNet workers on each emulation server.
+and finally, the MaxiNet workers on each emulation server.
 
     sudo MaxiNetWorker
 
-MaxiNet should be up and ready to emulate an experiment. If there are workers free to emulate can be seen via the MaxiNet status command.
+MaxiNet should be up and ready to emulate an experiment. Whether there are workers free to emulate can be seen via the MaxiNet status command.
 
     MaxiNetStatus
 
